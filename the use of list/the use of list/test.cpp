@@ -1,7 +1,7 @@
 #define _CRT_SECURE_NO_WARNINGS
-#define _CRT_SECURE_NO_WARNINGS
 #include<iostream>
 #include<list>
+#include<vector>
 using namespace std;
 
 void Test1()
@@ -193,12 +193,26 @@ void Test3()
 	cout << endl;
 
 }
+void Test4()
+{
+	vector<int> v = { 1,2,3,4,5,6 };
+	vector<int>::iterator it = v.begin();
+	while (it != v.end())
+	{
+		cout << *it << ' ';
+		it++;
+	}
+
+
+}
+
 
 
 int main()
 {
 	//Test1();
 	//Test2();
-	Test3();
+	//Test3();
+	Test4();
 	return 0;
 }
