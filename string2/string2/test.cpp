@@ -47,9 +47,7 @@ void Test1()
 	cout << s6 << endl;
 	s6.resize(10);
 	cout << s6[0] << s6[1] << s6[2] << s6[3] << s6[4] << endl;
-
 }
-
 
 int main()
 {
