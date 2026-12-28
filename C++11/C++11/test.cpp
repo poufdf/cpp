@@ -19,6 +19,7 @@ private:
 
 };
 
+//{}初始化
 void Test1()
 {
 	int a = { 1 };//等价于int a = 1
@@ -37,10 +38,26 @@ void Test1()
 	cout << endl;
 }
 
+//右值引用
+void Test2()
+{
+	int a = 1;
+	int& aa = a;//普通左值引用
+	//int& aaa = 2;//错误，普通左值引用不能引用右值
+	//Date& d1 = Date(2026, 12, 28);//错误，普通左值引用不能引用临时对象
+	const Date& d1 = Date(2026, 12, 29);//const引用可以绑右值，但只能读，不能修改
+	Date&& d2 = Date(2026, 12, 28);//右值引用专门绑定右值,可以修改
+	int&& c = 10;
+	c = 20;
+	const int& d = 20;
+}
+
+
 
 int main()
 {
-	Test1();
+	//Test1();
+	Test2();
 
 	return 0;
 }
