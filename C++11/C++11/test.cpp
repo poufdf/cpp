@@ -1,8 +1,5 @@
 #define _CRT_SECURE_NO_WARNINGS
-#include<iostream>
-#include<stack>
-#include<vector>
-using namespace std;
+#include"Mybuffer.h"
 
 class Date
 {
@@ -51,13 +48,21 @@ void Test2()
 	c = 20;
 	const int& d = 20;
 }
+void Test3()
+{
+	MyBuffer* a = new MyBuffer(3);
+	MyBuffer b(5);
+	MyBuffer e(b);//拷贝构造
+	MyBuffer c(move(b));//移动构造
+	MyBuffer d(MyBuffer(6));//编译器直接优化成了普通构造d
 
+}
 
 
 int main()
 {
 	//Test1();
-	Test2();
-
+	//Test2();
+	Test3();
 	return 0;
 }
