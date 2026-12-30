@@ -58,11 +58,49 @@ void Test3()
 
 }
 
+//引用折叠
+template<class T>
+void func(T&& t)
+{
+	int a = 0;
+	T x = a;
+	cout << &a << endl;
+	cout << &x << endl;
+
+}
+void print(const int& x)
+{
+	cout << "const 左值引用" << endl;
+}
+void print(int&& x)
+{
+	cout << "右值引用" << endl;
+}
+
+void Test4()
+{
+	//int a = 0;
+	//func(a);//T推导为int&,a与x地址一样
+
+	//func(20);//T推导为int,a与x地址不一样
+
+	int b = 0;
+	print(b);
+	int&& r = 20;
+	print(r);//经典大坑:r的属性依旧为左值，匹配const int&
+	print(20);
+
+	
+}
+
+
+
 
 int main()
 {
 	//Test1();
 	//Test2();
-	Test3();
+	//Test3();
+	Test4();
 	return 0;
 }
