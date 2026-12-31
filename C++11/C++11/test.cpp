@@ -93,6 +93,19 @@ void Test4()
 	
 }
 
+//可变参数模板
+template<class ...Args>
+void Print(Args&&... args)
+{
+	cout << sizeof...(args) << endl;
+}
+
+void Test5()
+{
+	Print();
+
+}
+
 
 
 
@@ -101,6 +114,7 @@ int main()
 	//Test1();
 	//Test2();
 	//Test3();
-	Test4();
+	//Test4();
+	Test5();
 	return 0;
 }
