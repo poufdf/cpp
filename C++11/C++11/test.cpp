@@ -95,15 +95,33 @@ void Test4()
 
 //可变参数模板
 template<class ...Args>
-void Print(Args&&... args)
+void count(Args&&... args)
 {
 	cout << sizeof...(args) << endl;
 }
 
+//一定要记得写空参的函数调用，递归才会停止
+void Print()
+{
+
+}
+
+//可变参数模板的解包:先传第一个参数，剩下的继续递归传递
+template<class T,class ...Args>
+void Print(T first,Args ...rest)
+{
+	cout << first << ' ';
+	Print(rest...);
+}
+
+
+
 void Test5()
 {
-	Print();
-
+	//count(1,2,3);
+	Print(1, 2, 3, 4, 5);
+	cout << endl;
+	Print(1, 'h', "hello", 2.2);
 }
 
 
