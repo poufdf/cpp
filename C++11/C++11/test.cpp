@@ -1,6 +1,6 @@
 #define _CRT_SECURE_NO_WARNINGS
 #include"Mybuffer.h"
-
+#include<vector>
 class Date
 {
 public:
@@ -124,8 +124,44 @@ void Test5()
 	Print(1, 'h', "hello", 2.2);
 }
 
+class Person
+{
+public:
+	Person(string name, int age)
+		:_name(name)
+		,_age(age)
+	{
+		cout << "普通构造" << endl;
+	}
 
+	Person(const Person& p)
+		:_name(p._name)
+		, _age(p._age)
+	{
+		cout << "拷贝构造" << endl;
+	}
 
+	Person(Person&& p)
+		:_name(move(p._name))
+		,_age(p._age)
+	{
+		cout << "移动构造" << endl;
+	}
+private:
+	string _name;
+	int _age;
+
+};
+
+void Test6()
+{
+	vector<Person> v;
+	Person p("李四", 20);
+	v.push_back(p);
+	cout << "******" << endl;
+	v.push_back({ "张三",18 });
+
+}
 
 int main()
 {
@@ -133,6 +169,7 @@ int main()
 	//Test2();
 	//Test3();
 	//Test4();
-	Test5();
+	//Test5();
+	Test6();
 	return 0;
 }
